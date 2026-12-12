@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doc2MD Studio – Free PDF, Word &amp; Excel to Markdown Converter for Windows</title>
+  <meta name="description" content="Doc2MD Studio is a free Windows app that converts PDF, Word, PowerPoint, Excel, HTML, CSV and more into Markdown. Convert single files or whole folders. No Python needed." />
+  <meta name="keywords" content="markdown converter, pdf to markdown, docx to markdown, word to markdown, excel to markdown, pptx to markdown, markitdown, windows, batch convert" />
+  <meta name="author" content="Mayank Sunhare" />
+  <link rel="canonical" href="https://mayanksunhare.github.io/Doc2MD-Studio/" />
+  <link rel="icon" type="image/png" href="icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Doc2MD Studio – Documents to Markdown for Windows" />
+  <meta property="og:description" content="Free desktop app: convert PDF, Word, PowerPoint, Excel and more into clean Markdown — one file or whole folders." />
+  <meta property="og:url" content="https://mayanksunhare.github.io/Doc2MD-Studio/" />
+  <meta property="og:image" content="https://mayanksunhare.github.io/Doc2MD-Studio/screenshots/convert.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Doc2MD Studio",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "Convert PDF, Word, PowerPoint, Excel, HTML and data files into Markdown, single files or whole folders.",
+    "author": { "@type": "Person", "name": "Mayank Sunhare" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "downloadUrl": "https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest",
+    "screenshot": "https://mayanksunhare.github.io/Doc2MD-Studio/screenshots/convert.png",
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f7fb; --surface: #fff; --text: #171a23; --text-2: #565d6e; --text-3: #8a91a1;
+      --border: #e3e6ee; --accent: #2563eb; --accent-2: #7c3aed; --accent-soft: #e8efff;
+      --radius: 16px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+      --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161b; --surface: #1d2027; --text: #eceef3; --text-2: #a8afbf; --text-3: #7a8193;
+        --border: #2d313b; --accent: #5b93ff; --accent-soft: #1f2c48;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+
+    /* nav */
+    nav { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(12px);
+          background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--border); }
+    nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); }
+    .logo img { width: 32px; height: 32px; }
+    .logo:hover { text-decoration: none; }
+    nav .links { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: 14.5px; }
+    nav .links a { color: var(--text-2); }
+    nav .links a.gh { color: var(--text); font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+    @media (max-width: 720px) { nav .links a:not(.gh) { display: none; } }
+
+    /* hero */
+    .hero { padding: 72px 0 40px; text-align: center; }
+    .badge { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+             padding: 5px 12px; border-radius: 99px; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 750; }
+    .grad { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--text-2); max-width: 680px; margin: 18px auto 30px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 12px; font-weight: 650;
+           font-size: 16px; border: 1px solid transparent; transition: transform .08s, filter .15s; }
+    .btn:hover { text-decoration: none; filter: brightness(1.07); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 8px 22px rgba(37,99,235,.35); }
+    .btn-secondary { color: var(--text); background: var(--surface); border-color: var(--border); }
+    .btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .meta { margin-top: 14px; font-size: 13.5px; color: var(--text-3); }
+    .hero-shot { margin: 48px auto 0; max-width: 1040px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+                 box-shadow: 0 30px 70px rgba(16,24,40,.18); }
+
+    /* sections */
+    section { padding: 72px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+    .section-head h2 { font-size: clamp(28px, 4vw, 38px); }
+    .section-head p { color: var(--text-2); font-size: 17px; margin: 12px 0 0; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .card .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+    .card .ico svg { width: 22px; height: 22px; fill: currentColor; }
+    .card h3 { font-size: 17.5px; margin-bottom: 6px; }
+    .card p { margin: 0; color: var(--text-2); font-size: 15px; }
+
+    .formats { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 820px; margin: 0 auto; }
+    .fmt { font-family: var(--mono); font-size: 14px; padding: 8px 14px; border-radius: 10px; background: var(--surface);
+           border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .fmt b { color: var(--accent); font-weight: 600; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+    @media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
+    .step { position: relative; padding-top: 56px; }
+    .step::before { counter-increment: s; content: counter(s); position: absolute; top: 20px; left: 24px; width: 30px; height: 30px;
+                    border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff;
+                    background: linear-gradient(135deg, #2563eb, #7c3aed); }
+
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 800px) { .shots { grid-template-columns: 1fr; } }
+    figure { margin: 0; }
+    figure img { border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    figcaption { text-align: center; color: var(--text-2); font-size: 14px; margin-top: 10px; }
+
+    .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+    details p { color: var(--text-2); margin: 10px 0 0; }
+
+    .final { text-align: center; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-radius: 24px; padding: 56px 24px; }
+    .final h2 { font-size: clamp(26px, 4vw, 36px); }
+    .final p { opacity: .9; margin: 12px 0 26px; font-size: 17px; }
+    .final .btn { background: #fff; color: #2b3bd8; box-shadow: 0 10px 26px rgba(0,0,0,.2); }
+
+    footer { padding: 40px 0 50px; color: var(--text-3); font-size: 14px; text-align: center; }
+    footer .sign { font-family: "Segoe Script", "Lucida Handwriting", "Brush Script MT", cursive; font-size: 22px; color: var(--accent); display: block; margin: 4px 0 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#"><img src="logo.svg" alt="" /> Doc2MD Studio</a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#formats">Formats</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#faq">FAQ</a>
+        <a class="gh" href="https://github.com/MayankSunhare/Doc2MD-Studio">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">Free &amp; open source · Windows 10 / 11</span>
+      <h1>Turn any document into<br /><span class="grad">clean Markdown</span></h1>
+      <p class="lead">Doc2MD Studio converts PDF, Word, PowerPoint, Excel, web pages and data files into Markdown —
+        one file or entire folders at once. Everything runs on your PC; nothing to set up.</p>
+      <div class="cta">
+        <a class="btn btn-primary" id="downloadBtn" href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span id="downloadLabel">Download for Windows</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/MayankSunhare/Doc2MD-Studio">View source on GitHub</a>
+      </div>
+      <div class="meta" id="downloadMeta">Free · 64-bit installer · No Python or admin rights required</div>
+      <div class="hero-shot">
+        <img src="screenshots/convert.png" alt="Doc2MD Studio converting a folder of documents to Markdown" width="1280" height="1080" />
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Everything you need to go Markdown</h2>
+        <p>Built for students, researchers and writers who move documents into notes apps, wikis, static sites or AI tools.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg></div>
+          <h3>Whole folders at once</h3><p>Pick a folder and every supported file inside — including subfolders — is converted in one go.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm13 0h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg></div>
+          <h3>Keeps your structure</h3><p>Save next to the originals or into one output folder with the same folder layout.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div>
+          <h3>Fast batch engine</h3><p>Converts several files in parallel with a live progress bar — and you can cancel at any time.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></div>
+          <h3>Instant preview</h3><p>Check the result as formatted text or raw Markdown before you use it.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4zm-1 15-4-4 1.4-1.4L11 13.2l5.6-5.6L18 9l-7 7z"/></svg></div>
+          <h3>Safe with your files</h3><p>Runs locally. Detects corrupted or mislabelled files and never overwrites unless you ask.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12z"/></svg></div>
+          <h3>History &amp; reports</h3><p>Every run is saved. Export a report as CSV, Markdown or JSON for your records.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Supported formats</h2>
+        <p>Powered by Microsoft's open-source MarkItDown engine.</p>
+      </div>
+      <div class="formats">
+        <span class="fmt"><b>PDF</b> .pdf</span>
+        <span class="fmt"><b>Word</b> .docx</span>
+        <span class="fmt"><b>PowerPoint</b> .pptx</span>
+        <span class="fmt"><b>Excel</b> .xlsx .xls</span>
+        <span class="fmt"><b>Web</b> .html .htm</span>
+        <span class="fmt"><b>Data</b> .csv .json .xml</span>
+        <span class="fmt"><b>eBook</b> .epub</span>
+        <span class="fmt"><b>Outlook</b> .msg</span>
+        <span class="fmt"><b>Notebook</b> .ipynb</span>
+        <span class="fmt"><b>Archive</b> .zip</span>
+        <span class="fmt"><b>Images</b> .jpg .png</span>
+        <span class="fmt"><b>Audio</b> .wav .mp3 .m4a</span>
+        <span class="fmt"><b>Text</b> .txt</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head"><h2>Three steps. That's it.</h2></div>
+      <div class="steps">
+        <div class="card step"><h3>Select files or a folder</h3><p>Add individual documents, or scan a whole folder including subfolders.</p></div>
+        <div class="card step"><h3>Choose where to save</h3><p>Next to the originals, or in one output folder that mirrors your structure.</p></div>
+        <div class="card step"><h3>Convert to Markdown</h3><p>Watch the progress, then preview, open or export a report of the results.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <div class="section-head"><h2>Take a look</h2></div>
+      <div class="shots">
+        <figure><img src="screenshots/dashboard.png" alt="Dashboard" loading="lazy" width="1280" height="800" /><figcaption>Dashboard</figcaption></figure>
+        <figure><img src="screenshots/preview.png" alt="Markdown preview" loading="lazy" width="1280" height="800" /><figcaption>Built-in Markdown preview</figcaption></figure>
+        <figure><img src="screenshots/dark.png" alt="Conversion history in dark theme" loading="lazy" width="1280" height="800" /><figcaption>Conversion history · dark theme</figcaption></figure>
+        <figure><img src="screenshots/about.png" alt="About page" loading="lazy" width="1280" height="800" /><figcaption>About</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head"><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        <details><summary>Is Doc2MD Studio free?</summary>
+          <p>Yes. It is free and open source under the MIT License. The full source code is on GitHub.</p></details>
+        <details><summary>Do I need to install Python or anything else?</summary>
+          <p>No. The installer includes everything, including the MarkItDown conversion engine. Just download, install and run.</p></details>
+        <details><summary>Windows says "Windows protected your PC". Is it safe?</summary>
+          <p>This message appears for new apps that are not code-signed with a paid certificate. Click <b>More info → Run anyway</b>.
+            You can review the complete source code on GitHub.</p></details>
+        <details><summary>Are my documents uploaded anywhere?</summary>
+          <p>No. Documents are converted on your own computer. The only exception is audio transcription, which uses an online speech service.</p></details>
+        <details><summary>Why is the Markdown empty for some PDFs?</summary>
+          <p>Scanned PDFs contain only images of text. MarkItDown does not perform OCR, so these produce little or no text.</p></details>
+        <details><summary>How do I uninstall it?</summary>
+          <p>Open Windows <b>Settings → Apps → Installed apps</b>, find Doc2MD Studio and choose Uninstall. Your converted files are kept.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="final">
+        <h2>Ready to convert your documents?</h2>
+        <p>Free download for Windows 10 and 11.</p>
+        <a class="btn" id="downloadBtn2" href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest">Download Doc2MD Studio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Designed &amp; developed by
+      <span class="sign">Mayank Sunhare</span>
+      © 2026 · <a href="https://github.com/MayankSunhare/Doc2MD-Studio">GitHub</a> ·
+      <a href="https://github.com/MayankSunhare/Doc2MD-Studio/blob/main/LICENSE">MIT License</a> ·
+      <a href="https://github.com/MayankSunhare/Doc2MD-Studio/issues">Report an issue</a><br />
+      Powered by <a href="https://github.com/microsoft/markitdown">Microsoft MarkItDown</a>. Not affiliated with Microsoft.
+    </div>
+  </footer>
+
+  <script>
+    // Point the download buttons straight at the latest installer and show its version and size.
+    // Falls back to the Releases page if the GitHub API is unavailable.
+    fetch('https://api.github.com/repos/MayankSunhare/Doc2MD-Studio/releases/latest')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.assets) return;
+        var exe = rel.assets.find(function (a) { return /\.exe$/i.test(a.name); });
+        if (!exe) return;
+        var mb = Math.round(exe.size / 1048576);
+        document.getElementById('downloadBtn').href = exe.browser_download_url;
+        document.getElementById('downloadBtn2').href = exe.browser_download_url;
+        document.getElementById('downloadLabel').textContent = 'Download for Windows';
+        document.getElementById('downloadMeta').textContent =
+          'Version ' + rel.tag_name.replace(/^v/, '') + ' · ' + mb + ' MB · 64-bit · No Python or admin rights required';
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>
