@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Convert to Markdown Online – Free PDF, Word, Excel to Markdown | Doc2MD Studio</title>
+  <meta name="description" content="Free online converter: turn PDF, Word, PowerPoint, Excel, HTML, CSV and more into Markdown right in your browser. Files never leave your device. By Doc2MD Studio." />
+  <meta name="keywords" content="convert to markdown online, pdf to markdown online, docx to markdown online, excel to markdown, pptx to markdown, markitdown online" />
+  <meta name="author" content="Mayank Sunhare" />
+  <link rel="canonical" href="https://mayanksunhare.github.io/Doc2MD-Studio/convert/" />
+  <link rel="icon" type="image/png" href="../icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Convert documents to Markdown online – Doc2MD Studio" />
+  <meta property="og:description" content="PDF, Word, PowerPoint, Excel and more to Markdown, right in your browser. Private: files never leave your device." />
+  <meta property="og:url" content="https://mayanksunhare.github.io/Doc2MD-Studio/convert/" />
+  <meta property="og:image" content="https://mayanksunhare.github.io/Doc2MD-Studio/screenshots/convert.png" />
+
+  <style>
+    :root {
+      --bg: #f6f7fb; --surface: #fff; --surface-2: #f8f9fc; --text: #171a23; --text-2: #565d6e; --text-3: #8a91a1;
+      --border: #e3e6ee; --accent: #2563eb; --accent-2: #7c3aed; --accent-soft: #e8efff;
+      --green: #15803d; --green-soft: #e3f5ea; --red: #c62828; --red-soft: #fde8e8;
+      --amber: #b45309; --amber-soft: #fdf1dc; --gray-soft: #eef0f4;
+      --radius: 16px; --shadow: 0 1px 2px rgba(16,24,40,.05), 0 8px 24px rgba(16,24,40,.06);
+      --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      --mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161b; --surface: #1d2027; --surface-2: #23262e; --text: #eceef3; --text-2: #a8afbf; --text-3: #7a8193;
+        --border: #2d313b; --accent: #5b93ff; --accent-soft: #1f2c48;
+        --green: #4ade80; --green-soft: #1b3326; --red: #f87171; --red-soft: #3a2125;
+        --amber: #fbbf24; --amber-soft: #3a2f17; --gray-soft: #2a2e37;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.2; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .hidden { display: none !important; }
+
+    nav { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(12px);
+          background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--border); }
+    nav .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); }
+    .logo img { width: 32px; height: 32px; }
+    .logo:hover { text-decoration: none; }
+    nav .links { margin-left: auto; display: flex; gap: 20px; font-size: 14.5px; align-items: center; }
+    nav .links a { color: var(--text-2); }
+    nav .links a.active { color: var(--text); font-weight: 600; }
+    @media (max-width: 640px) { nav .links .opt { display: none; } }
+
+    header.page { padding: 44px 0 22px; text-align: center; }
+    header.page h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 750; }
+    .grad { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    header.page p { color: var(--text-2); font-size: 17px; max-width: 640px; margin: 12px auto 0; }
+    .privacy { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 6px 14px; border-radius: 99px;
+               background: var(--green-soft); color: var(--green); font-size: 13.5px; font-weight: 600; }
+    .privacy svg { width: 16px; height: 16px; fill: currentColor; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+    /* engine status */
+    .engine { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin-bottom: 16px; }
+    .engine .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); flex-shrink: 0; animation: pulse 1s infinite; }
+    .engine.ready .dot { background: var(--green); animation: none; }
+    .engine.error .dot { background: var(--red); animation: none; }
+    @keyframes pulse { 50% { opacity: .3; } }
+    .engine .txt { flex: 1; font-size: 14px; color: var(--text-2); }
+    .engine .txt b { color: var(--text); }
+    .engine .bar { width: 180px; height: 6px; border-radius: 6px; background: var(--gray-soft); overflow: hidden; }
+    .engine .bar div { height: 100%; width: 0; background: linear-gradient(90deg, #2563eb, #7c3aed); transition: width .3s; }
+    .engine.ready .bar, .engine.error .bar { display: none; }
+    @media (max-width: 560px) { .engine .bar { display: none; } }
+
+    /* drop zone */
+    .drop { padding: 40px 24px; text-align: center; border: 2px dashed var(--border); border-radius: var(--radius);
+            background: var(--surface); transition: border-color .15s, background .15s; }
+    .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+    .drop svg.big { width: 52px; height: 52px; fill: var(--accent); }
+    .drop h2 { font-size: 21px; margin: 10px 0 6px; }
+    .drop p { color: var(--text-2); margin: 0 0 18px; font-size: 14.5px; }
+    .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 10px;
+           font: inherit; font-weight: 600; font-size: 15px; border: 1px solid transparent; cursor: pointer; transition: filter .15s, transform .05s; }
+    .btn:hover:not(:disabled) { filter: brightness(1.07); text-decoration: none; }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 6px 18px rgba(37,99,235,.3); }
+    .btn-secondary { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-ghost { background: transparent; color: var(--accent); }
+    .formats { margin-top: 18px; font-size: 13px; color: var(--text-3); }
+    .formats code { font-family: var(--mono); font-size: 12px; background: var(--gray-soft); padding: 1px 6px; border-radius: 5px; color: var(--text-2); }
+
+    /* results */
+    .results { margin-top: 18px; overflow: hidden; }
+    .results-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .results-head h3 { font-size: 16px; flex: 1; }
+    .counts { font-size: 13px; color: var(--text-2); }
+    ul.files { list-style: none; margin: 0; padding: 0; }
+    ul.files li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--border); }
+    ul.files li:last-child { border-bottom: 0; }
+    .fname { min-width: 0; }
+    .fname .n { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fname .m { font-size: 12.5px; color: var(--text-3); }
+    .fname .err { font-size: 12.5px; color: var(--red); }
+    .fname .warn { font-size: 12.5px; color: var(--amber); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .badge.waiting { background: var(--gray-soft); color: var(--text-2); }
+    .badge.converting { background: var(--accent-soft); color: var(--accent); }
+    .badge.converting::before { animation: pulse 1s infinite; }
+    .badge.done { background: var(--green-soft); color: var(--green); }
+    .badge.failed { background: var(--red-soft); color: var(--red); }
+    .actions { display: flex; gap: 6px; }
+    @media (max-width: 640px) {
+      ul.files li { grid-template-columns: 1fr auto; }
+      .actions { grid-column: 1 / -1; }
+    }
+
+    .note { margin: 18px 0 60px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .note p { margin: 0; flex: 1; min-width: 240px; color: var(--text-2); font-size: 14.5px; }
+
+    /* modal */
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(10,12,18,.5); display: grid; place-items: center; padding: 20px; }
+    .modal-box { width: min(960px, 100%); height: min(88vh, 900px); display: flex; flex-direction: column; background: var(--surface);
+                 border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 30px 70px rgba(0,0,0,.35); overflow: hidden; }
+    .modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .modal-head strong { flex: 1; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .seg { display: inline-flex; padding: 3px; gap: 3px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); }
+    .seg button { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--text-2); padding: 5px 12px; border-radius: 7px; cursor: pointer; }
+    .seg button.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow); }
+    .icon-btn { width: 34px; height: 34px; border: 0; background: transparent; color: var(--text-2); border-radius: 8px; cursor: pointer; font-size: 16px; }
+    .icon-btn:hover { background: var(--gray-soft); }
+    .modal-body { flex: 1; overflow: auto; padding: 22px 28px; }
+    .raw { margin: 0; font-family: var(--mono); font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+    .md { line-height: 1.65; }
+    .md h1 { font-size: 24px; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin: 1em 0 .5em; }
+    .md h2 { font-size: 19px; margin: 1.1em 0 .5em; }
+    .md table { border-collapse: collapse; margin: 12px 0; font-size: 13.5px; display: block; overflow: auto; }
+    .md th, .md td { border: 1px solid var(--border); padding: 5px 10px; }
+    .md th { background: var(--surface-2); }
+    .md code { font-family: var(--mono); font-size: 13px; background: var(--gray-soft); padding: 1px 5px; border-radius: 4px; }
+    .md pre { background: var(--surface-2); border: 1px solid var(--border); padding: 12px; border-radius: 8px; overflow: auto; }
+    .md pre code { background: none; padding: 0; }
+    .md img { max-width: 100%; }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg);
+             padding: 10px 18px; border-radius: 10px; font-size: 14px; z-index: 60; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+
+    footer { padding: 10px 0 44px; color: var(--text-3); font-size: 13.5px; text-align: center; }
+    footer .sign { font-family: "Segoe Script", "Lucida Handwriting", "Brush Script MT", cursive; color: var(--accent); font-size: 18px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="../"><img src="../logo.svg" alt="" /> Doc2MD Studio</a>
+      <div class="links">
+        <a href="../" class="opt">Home</a>
+        <a href="./" class="active">Convert online</a>
+        <a href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest">Download app</a>
+        <a href="https://github.com/MayankSunhare/Doc2MD-Studio" class="opt">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page">
+    <div class="wrap">
+      <h1>Convert to <span class="grad">Markdown</span> online</h1>
+      <p>Turn PDF, Word, PowerPoint, Excel, web pages and data files into Markdown, right here in your browser.</p>
+      <span class="privacy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.6 3.8 10.7 9 12 5.2-1.3 9-6.4 9-12V5l-9-4zm0 6a2.5 2.5 0 0 1 2.5 2.5V11h.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h.5V9.5A2.5 2.5 0 0 1 12 7zm0 1.5a1 1 0 0 0-1 1V11h2V9.5a1 1 0 0 0-1-1z"/></svg>
+        Private: your files never leave your device
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card engine" id="engine" role="status" aria-live="polite">
+      <span class="dot"></span>
+      <span class="txt" id="engineText"><b>Preparing the converter…</b> First visit downloads about 30 MB, after that it's cached.</span>
+      <span class="bar"><div id="engineBar"></div></span>
+    </div>
+
+    <div class="drop" id="drop">
+      <svg class="big" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+      <h2>Drop files or a folder here</h2>
+      <p>or choose them from your computer. Up to 50 MB per file.</p>
+      <div class="btns">
+        <button class="btn btn-primary" id="pickFiles">Choose files</button>
+        <button class="btn btn-secondary" id="pickFolder">Choose folder</button>
+      </div>
+      <input type="file" id="fileInput" multiple hidden
+             accept=".pdf,.docx,.pptx,.xlsx,.xls,.csv,.json,.xml,.html,.htm,.epub,.ipynb,.msg,.zip,.txt" />
+      <input type="file" id="folderInput" webkitdirectory multiple hidden />
+      <div class="formats">
+        Supported: <code>.pdf</code> <code>.docx</code> <code>.pptx</code> <code>.xlsx</code> <code>.xls</code> <code>.csv</code>
+        <code>.json</code> <code>.xml</code> <code>.html</code> <code>.epub</code> <code>.ipynb</code> <code>.msg</code> <code>.zip</code> <code>.txt</code>
+      </div>
+    </div>
+
+    <div class="card results hidden" id="results">
+      <div class="results-head">
+        <h3>Your files</h3>
+        <span class="counts" id="counts"></span>
+        <button class="btn btn-primary btn-sm" id="downloadAll" disabled>Download all (.zip)</button>
+        <button class="btn btn-ghost btn-sm" id="clearAll">Clear</button>
+      </div>
+      <ul class="files" id="fileList"></ul>
+    </div>
+
+    <div class="card note">
+      <p><b>Need more?</b> The free Windows app converts whole folders straight to disk, keeps your folder structure,
+        and also handles images and audio.</p>
+      <a class="btn btn-secondary" href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest">Download Doc2MD Studio</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Designed &amp; developed by <span class="sign">Mayank Sunhare</span><br />
+      Runs Microsoft <a href="https://github.com/microsoft/markitdown">MarkItDown</a> in your browser with
+      <a href="https://pyodide.org">Pyodide</a>. Not affiliated with Microsoft.
+      <span id="engineVersion"></span>
+    </div>
+  </footer>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modalTitle"></strong>
+        <div class="seg" id="modeSeg">
+          <button data-mode="rendered" class="active">Preview</button>
+          <button data-mode="raw">Markdown</button>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="modalCopy">Copy</button>
+        <button class="btn btn-primary btn-sm" id="modalDownload">Download .md</button>
+        <button class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <article class="md" id="modalRendered"></article>
+        <pre class="raw hidden" id="modalRaw"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@18.4.1/lib/marked.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

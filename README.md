@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest"><b>⬇ Download the latest installer for Windows</b></a>
+  <a href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp; <a href="https://mayanksunhare.github.io/Doc2MD-Studio/convert/"><b>🌐 Convert online (no install)</b></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,9 @@
 2. Run the installer and follow the steps (no admin rights needed).
 3. Start **Doc2MD Studio** from the Start Menu or the desktop shortcut.
 
-Everything is included: you do **not** need to install Python, Node.js or anything else.
+Prefer not to install anything? Use the [online converter](https://mayanksunhare.github.io/Doc2MD-Studio/convert/): it runs MarkItDown inside your browser and your files are never uploaded.
+
+Everything is included in the installer: you do **not** need to install Python, Node.js or anything else.
 Requires Windows 10 or 11 (64-bit).
 
 > **Windows SmartScreen:** the installer is not code-signed, so Windows may show
