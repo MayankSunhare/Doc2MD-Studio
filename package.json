@@ -61,6 +61,7 @@
       "package.json",
       "!assets/store-screenshots/**",
       "!assets/appx/**",
+      "!assets/store-logos/**",
       "!**/*.map"
     ],
     "extraResources": [

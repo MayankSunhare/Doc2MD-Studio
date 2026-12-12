@@ -63,3 +63,38 @@ specs = {
 for name, (w, h, frac, rounded) in specs.items():
     tile(w, h, frac, rounded=rounded).save(os.path.join(OUT, name))
     print("wrote", name, (w, h))
+
+# Optional Store listing logos (uploaded in Partner Center, not part of the package)
+from PIL import ImageFont
+
+LOGOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "store-logos")
+os.makedirs(LOGOS, exist_ok=True)
+tile(1080, 1080, 0.48).save(os.path.join(LOGOS, "box-art-1080x1080.png"))
+tile(300, 300, 0.52).save(os.path.join(LOGOS, "app-tile-icon-300x300.png"))
+tile(150, 150, 0.52).save(os.path.join(LOGOS, "app-tile-icon-150x150.png"))
+tile(71, 71, 0.55).save(os.path.join(LOGOS, "app-tile-icon-71x71.png"))
+
+
+def poster(w, h):
+    """9:16 poster art: mark in the upper half, product name below it."""
+    img = gradient(w, h).convert("RGBA")
+    mark = tile(w, w, 0.50, transparent=True)
+    # recolour the transparent-mode mark to white
+    r, g, b, a = mark.split()
+    white = Image.new("RGBA", mark.size, (255, 255, 255, 255))
+    img.paste(white, (0, int(h * 0.36 - w / 2)), a)
+    d = ImageDraw.Draw(img)
+    try:
+        f1 = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", int(w * 0.105))
+        f2 = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", int(w * 0.055))
+    except OSError:
+        f1 = f2 = ImageFont.load_default()
+    for text, font, y in (("Doc2MD Studio", f1, 0.60), ("Documents to Markdown", f2, 0.69)):
+        tw = d.textlength(text, font=font)
+        d.text(((w - tw) / 2, h * y), text, font=font, fill=(255, 255, 255, 255))
+    return img.convert("RGB")
+
+
+poster(720, 1080).save(os.path.join(LOGOS, "poster-art-720x1080.png"))
+poster(1440, 2160).save(os.path.join(LOGOS, "poster-art-1440x2160.png"))
+print("wrote Store listing logos to assets/store-logos")
