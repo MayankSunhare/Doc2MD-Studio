@@ -1,0 +1,3 @@
+-r requirements.txt
+# Only used by scripts/test-backend.js to create sample .docx files
+python-docx

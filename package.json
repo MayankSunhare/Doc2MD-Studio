@@ -1,0 +1,97 @@
+{
+  "name": "doc2md-studio",
+  "productName": "Doc2MD Studio",
+  "version": "1.0.0",
+  "description": "Doc2MD Studio - convert PDF, Word, PowerPoint, Excel, HTML and data files (single files or whole folders) to Markdown. Powered by Microsoft MarkItDown.",
+  "main": "electron/main.js",
+  "author": {
+    "name": "Mayank Sunhare"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/MayankSunhare/Doc2MD-Studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MayankSunhare/Doc2MD-Studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MayankSunhare/Doc2MD-Studio/issues"
+  },
+  "private": true,
+  "keywords": [
+    "markdown",
+    "converter",
+    "pdf",
+    "docx",
+    "markitdown",
+    "electron",
+    "desktop"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "setup:python": "py -3.13 -m venv python/.venv && python\\.venv\\Scripts\\python.exe -m pip install --upgrade pip && python\\.venv\\Scripts\\python.exe -m pip install -r python/requirements.txt",
+    "test:backend": "node scripts/test-backend.js",
+    "build:backend": "node scripts/build-backend.js",
+    "build:icon": "python\\.venv\\Scripts\\python.exe scripts/make-icon.py",
+    "pack": "electron-builder --win --dir",
+    "dist": "npm run build:backend && electron-builder --win",
+    "dist:only": "electron-builder --win"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.1"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.mayanksunhare.doc2mdstudio",
+    "productName": "Doc2MD Studio",
+    "copyright": "Copyright © 2026 Mayank Sunhare",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "build/backend/converter",
+        "to": "backend",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "legalTrademarks": "Doc2MD Studio by Mayank Sunhare. Powered by Microsoft MarkItDown; not affiliated with Microsoft."
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Doc2MD Studio",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "Doc2MD-Studio-Setup-${version}.exe",
+      "uninstallDisplayName": "Doc2MD Studio ${version}",
+      "license": "LICENSE"
+    }
+  }
+}

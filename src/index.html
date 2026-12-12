@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doc2MD Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ================= Sidebar ================= -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../assets/logo.svg" alt="" class="brand-logo" />
+        <div>
+          <div class="brand-name">Doc2MD</div>
+          <div class="brand-sub">Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm10 0h6v-9h-6v9zm0-16v5h6V4h-6z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="convert">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 17l2.5-3 1.5 2 2-3 3 4H8z"/></svg>
+          <span>Convert Files</span>
+          <span class="nav-badge hidden" id="navQueueBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12z"/></svg>
+          <span>Conversion History</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.8 7.8 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5-2.2-1.6zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="nav-item" data-view="about">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <span>About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-credit" title="Doc2MD Studio by Mayank Sunhare">by <span>Mayank Sunhare</span></div>
+      <div class="sidebar-footer">
+        <div class="backend-pill" id="backendPill" title="Converter status">
+          <span class="dot"></span><span class="label">Checking converter…</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle light / dark theme">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8A9.1 9.1 0 0 0 12 3z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= Main ================= -->
+    <main class="main">
+      <div class="banner hidden" id="backendBanner">
+        <div class="banner-icon">!</div>
+        <div class="banner-text">
+          <strong id="backendBannerTitle">Converter not available</strong>
+          <span id="backendBannerMsg"></span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="bannerRecheck">Check again</button>
+      </div>
+
+      <!-- ---------- Dashboard ---------- -->
+      <section class="view active" id="view-dashboard">
+        <header class="view-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="muted">Convert PDF, Office documents, images, web pages and data files into Markdown.</p>
+          </div>
+        </header>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg></div>
+            <div><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total files selected</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>
+            <div><div class="stat-value" id="statDone">0</div><div class="stat-label">Successfully converted</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/></svg></div>
+            <div><div class="stat-value" id="statFailed">0</div><div class="stat-label">Failed conversions</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 11H7v-2h3.5V6h2v7z"/></svg></div>
+            <div><div class="stat-value" id="statPending">0</div><div class="stat-label">Pending conversions</div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Quick start</h2>
+            <p class="muted">Pick files or a whole folder. Supported files are added to the conversion queue.</p>
+            <div class="quick-actions">
+              <button class="big-action" data-action="select-files">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM11 18h2v-3h3v-2h-3v-3h-2v3H8v2h3z"/></svg>
+                <span><strong>Select Files</strong><small>Choose one or more documents</small></span>
+              </button>
+              <button class="big-action" data-action="select-folder">
+                <svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z"/></svg>
+                <span><strong>Select Folder</strong><small>Scan a folder for documents</small></span>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title-row">
+              <h2>Supported formats</h2>
+              <span class="muted small" id="mdVersion"></span>
+            </div>
+            <div class="format-chips" id="formatChips"><span class="muted">Checking…</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Recent conversions</h2>
+            <button class="btn btn-ghost btn-sm" data-goto="history">View all</button>
+          </div>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+      </section>
+
+      <!-- ---------- Convert ---------- -->
+      <section class="view" id="view-convert">
+        <header class="view-header">
+          <div>
+            <h1>Convert Files</h1>
+            <p class="muted">Build a queue, choose where to save, then convert.</p>
+          </div>
+        </header>
+
+        <div class="grid-3">
+          <!-- Selection -->
+          <div class="card">
+            <h2>1 · Select files</h2>
+            <div class="stack">
+              <button class="btn btn-primary btn-block" data-action="select-files">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
+                Select Files
+              </button>
+              <button class="btn btn-secondary btn-block" data-action="select-folder">
+                <svg viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+                Select Folder
+              </button>
+              <label class="switch-row">
+                <input type="checkbox" id="optSubfolders" data-setting="includeSubfolders" />
+                <span class="switch"></span>
+                <span>Include subfolders</span>
+              </label>
+              <div class="queue-summary" id="queueSummary">No files in the queue.</div>
+              <button class="btn btn-ghost btn-sm" id="btnClearQueue" disabled>Clear queue</button>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div class="card">
+            <h2>2 · Output</h2>
+            <div class="stack">
+              <label class="radio-row">
+                <input type="radio" name="outputMode" value="same" />
+                <span class="radio"></span>
+                <span>Save next to source files</span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="outputMode" value="separate" />
+                <span class="radio"></span>
+                <span>Save to a separate output folder</span>
+              </label>
+              <div class="path-picker" id="outputPicker">
+                <div class="path-value" id="outputDirLabel">No folder selected</div>
+                <button class="btn btn-secondary btn-sm" id="btnSelectOutput">Browse…</button>
+              </div>
+              <label class="switch-row" id="rowPreserve">
+                <input type="checkbox" id="optPreserve" data-setting="preserveStructure" />
+                <span class="switch"></span>
+                <span>Preserve original folder structure</span>
+              </label>
+              <label class="switch-row">
+                <input type="checkbox" id="optSkip" data-setting="skipExisting" />
+                <span class="switch"></span>
+                <span>Skip already converted files</span>
+              </label>
+              <label class="switch-row" id="rowOverwrite">
+                <input type="checkbox" id="optOverwrite" data-setting="overwrite" />
+                <span class="switch"></span>
+                <span>Overwrite existing Markdown files</span>
+              </label>
+              <p class="hint" id="existingHint"></p>
+            </div>
+          </div>
+
+          <!-- Convert -->
+          <div class="card convert-card">
+            <h2>3 · Convert</h2>
+            <button class="btn btn-convert" id="btnConvert" disabled>
+              <svg viewBox="0 0 24 24"><path d="M5 4v16h14V8.8L14.2 4H5zm8 1.5L17.5 10H13V5.5zM7.5 17.5v-6h1.8l1.7 2.3 1.7-2.3h1.8v6h-1.8v-3.4l-1.7 2.3-1.7-2.3v3.4H7.5zm9 0-2.2-2.6h1.4v-3.4h1.6v3.4h1.4l-2.2 2.6z"/></svg>
+              CONVERT TO MARKDOWN
+            </button>
+            <div class="progress-block" id="progressBlock">
+              <div class="progress-top">
+                <span id="progressLabel">Ready</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+              <div class="current-file" id="currentFile">&nbsp;</div>
+              <div class="mini-stats">
+                <span><b id="pDone">0</b> completed</span>
+                <span><b id="pFailed">0</b> failed</span>
+                <span><b id="pSkipped">0</b> skipped</span>
+                <span><b id="pLeft">0</b> remaining</span>
+              </div>
+              <button class="btn btn-danger btn-block hidden" id="btnCancel">Cancel conversion</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="card results-card">
+          <div class="card-title-row">
+            <h2>Conversion results</h2>
+            <div class="toolbar">
+              <select id="statusFilter" class="select-sm" title="Filter by status">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="completed">Completed</option>
+                <option value="failed">Failed</option>
+                <option value="skipped">Skipped</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" id="btnOpenOutput" disabled>Open Output Folder</button>
+              <button class="btn btn-secondary btn-sm" id="btnPreview" disabled>Preview Markdown</button>
+              <button class="btn btn-secondary btn-sm" id="btnOpenMd" disabled>Open Markdown File</button>
+              <button class="btn btn-secondary btn-sm" id="btnExport" disabled>Export Conversion Report</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="results">
+              <thead>
+                <tr>
+                  <th style="width:34%">File Name</th>
+                  <th style="width:10%">File Type</th>
+                  <th style="width:14%">Status</th>
+                  <th>Output File</th>
+                  <th style="width:44px"></th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+            <div class="empty" id="resultsEmpty">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V5h14v14zM7 7h10v2H7zm0 4h10v2H7zm0 4h7v2H7z"/></svg>
+              <p>Add files or a folder to start.</p>
+            </div>
+          </div>
+          <p class="muted small">Tip: click a row to select it, double-click a completed row to preview the Markdown.</p>
+        </div>
+      </section>
+
+      <!-- ---------- History ---------- -->
+      <section class="view" id="view-history">
+        <header class="view-header">
+          <div>
+            <h1>Conversion History</h1>
+            <p class="muted">Past conversion sessions with their results.</p>
+          </div>
+          <button class="btn btn-ghost" id="btnClearHistory">Clear history</button>
+        </header>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <!-- ---------- Settings ---------- -->
+      <section class="view" id="view-settings">
+        <header class="view-header">
+          <div>
+            <h1>Settings</h1>
+            <p class="muted">Preferences are saved automatically.</p>
+          </div>
+        </header>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Appearance</h2>
+            <div class="segmented" id="themeSegment">
+              <button data-theme="system">System</button>
+              <button data-theme="light">Light</button>
+              <button data-theme="dark">Dark</button>
+            </div>
+            <h2 class="mt">Performance</h2>
+            <label class="field">
+              <span>Files converted at the same time</span>
+              <select id="optConcurrency" class="select">
+                <option value="1">1 (lowest memory use)</option>
+                <option value="2">2 (recommended)</option>
+                <option value="3">3</option>
+                <option value="4">4 (fastest)</option>
+              </select>
+            </label>
+            <p class="hint">Each parallel conversion runs in its own converter process.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h2>Converter status</h2>
+              <button class="btn btn-secondary btn-sm" id="btnRecheck">Check again</button>
+            </div>
+            <dl class="kv" id="backendInfo"></dl>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Format support</h2>
+          <p class="muted small">Detected from the installed MarkItDown components.</p>
+          <div class="table-wrap">
+            <table class="results compact">
+              <thead><tr><th>Extension</th><th>Type</th><th>Available</th><th>Notes</th></tr></thead>
+              <tbody id="formatsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h2>Converter log</h2>
+            <button class="btn btn-ghost btn-sm" id="btnClearLog">Clear</button>
+          </div>
+          <pre class="log" id="backendLog"></pre>
+        </div>
+      </section>
+
+      <!-- ---------- About ---------- -->
+      <section class="view" id="view-about">
+        <header class="view-header">
+          <div><h1>About</h1></div>
+        </header>
+        <div class="card about-card">
+          <img src="../assets/logo.svg" alt="" class="about-logo" />
+          <div>
+            <h2>Doc2MD Studio</h2>
+            <p class="muted">Version <span id="aboutVersion"></span></p>
+            <div class="author-sign">
+              <span class="author-label">Designed &amp; developed by</span>
+              <span class="author-name">Mayank Sunhare</span>
+            </div>
+            <p>Convert PDF, Word, PowerPoint, Excel, web pages, data files and more into clean Markdown,
+              one file or whole folders at a time. Files are converted on this computer.</p>
+            <p class="muted small">Powered by Microsoft's open-source
+              <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noreferrer">MarkItDown</a> library (MIT License).
+              Doc2MD Studio is an independent project and is not affiliated with or endorsed by Microsoft.</p>
+            <p class="small"><a href="#" id="repoLink" class="hidden" target="_blank" rel="noreferrer">Source code &amp; updates on GitHub</a></p>
+            <p class="muted small" id="aboutCopyright"></p>
+            <dl class="kv" id="aboutInfo"></dl>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= Preview modal ================= -->
+  <div class="modal hidden" id="previewModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">
+          <strong id="previewTitle">Preview</strong>
+          <span class="muted small" id="previewPath"></span>
+        </div>
+        <div class="segmented small" id="previewMode">
+          <button data-mode="rendered" class="active">Rendered</button>
+          <button data-mode="raw">Markdown</button>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="previewOpen">Open file</button>
+        <button class="icon-btn" id="previewClose" title="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <article class="markdown-body" id="previewRendered"></article>
+        <pre class="raw hidden" id="previewRaw"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="../node_modules/marked/lib/marked.umd.js"></script>
+  <script src="../node_modules/dompurify/dist/purify.min.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

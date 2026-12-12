@@ -1,0 +1,4 @@
+# Conversion engine (all optional converters: PDF, Office, Outlook, audio, ...)
+markitdown[all]>=0.1.0
+# Packages the backend into a standalone converter.exe
+pyinstaller>=6.10
