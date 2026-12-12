@@ -14,6 +14,10 @@
   <a href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest"><b>⬇ Download the latest installer for Windows</b></a>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/convert.png" width="860" alt="Doc2MD Studio converting a folder of documents to Markdown" />
+</p>
+
 ---
 
 ## Install (for users)
@@ -33,6 +37,14 @@ Requires Windows 10 or 11 (64-bit).
 1. Click **Select Files** or **Select Folder** (turn on *Include subfolders* to scan everything inside).
 2. Choose where to save: next to the original files, or in one output folder (optionally keeping the folder structure).
 3. Click **CONVERT TO MARKDOWN**. Follow the progress, then preview or open the `.md` files, or export a report.
+
+## Screenshots
+
+| Dashboard | Markdown preview |
+|---|---|
+| ![Dashboard with conversion summary and supported formats](docs/screenshots/dashboard.png) | ![Rendered preview of a converted Word document](docs/screenshots/preview.png) |
+| **Conversion history (dark theme)** | **About** |
+| ![Conversion history in dark theme](docs/screenshots/dark.png) | ![About page](docs/screenshots/about.png) |
 
 ## Features
 
