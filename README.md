@@ -167,7 +167,7 @@ Clearing history never deletes converted files.
 
 ## Credits & license
 
-**Doc2MD Studio** is designed and developed by **Mayank Sunhare** and released under the [MIT License](LICENSE).
+**Doc2MD Studio** is designed and developed by **Mayank Sunhare** and released under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled components.
 
 The conversion engine is [Microsoft MarkItDown](https://github.com/microsoft/markitdown) (MIT License).
 Doc2MD Studio is an independent project and is not affiliated with or endorsed by Microsoft.
