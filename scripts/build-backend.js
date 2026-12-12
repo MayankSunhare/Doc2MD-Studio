@@ -33,9 +33,9 @@ const distPath = path.join(root, 'build', 'backend');
 fs.rmSync(path.join(distPath, 'converter'), { recursive: true, force: true });
 
 const collectAll = ['markitdown', 'magika', 'speech_recognition'];
-const collectData = ['pdfminer', 'pptx', 'docx', 'mammoth', 'onnxruntime'];
+const collectData = ['pdfminer', 'pptx', 'mammoth', 'onnxruntime'];
 const hiddenImports = ['olefile', 'xlrd', 'openpyxl', 'pydub', 'pdfplumber'];
-const excludes = ['tkinter', 'matplotlib', 'IPython', 'pytest'];
+const excludes = ['tkinter', 'matplotlib', 'IPython', 'pytest', 'docx'];
 
 // Windows file properties (Details tab) for converter.exe
 const pkg = require(path.join(root, 'package.json'));

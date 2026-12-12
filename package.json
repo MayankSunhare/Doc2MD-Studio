@@ -34,7 +34,9 @@
     "build:icon": "python\\.venv\\Scripts\\python.exe scripts/make-icon.py",
     "pack": "electron-builder --win --dir",
     "dist": "npm run build:backend && electron-builder --win",
-    "dist:only": "electron-builder --win"
+    "dist:only": "electron-builder --win",
+    "dist:store": "npm run build:backend && node scripts/build-store.js",
+    "dist:store:only": "node scripts/build-store.js"
   },
   "dependencies": {
     "dompurify": "^3.5.1",
@@ -57,6 +59,8 @@
       "src/**/*",
       "assets/**/*",
       "package.json",
+      "!assets/store-screenshots/**",
+      "!assets/appx/**",
       "!**/*.map"
     ],
     "extraResources": [
@@ -92,6 +96,20 @@
       "artifactName": "Doc2MD-Studio-Setup-${version}.exe",
       "uninstallDisplayName": "Doc2MD Studio ${version}",
       "license": "LICENSE"
+    },
+    "appx": {
+      "identityName": "MayankSunhare.Doc2MDStudio",
+      "publisher": "CN=00000000-0000-0000-0000-000000000000",
+      "publisherDisplayName": "Mayank Sunhare",
+      "applicationId": "Doc2MDStudio",
+      "displayName": "Doc2MD Studio",
+      "backgroundColor": "#2563EB",
+      "languages": [
+        "en-US"
+      ],
+      "showNameOnTiles": true,
+      "addAutoLaunchExtension": false,
+      "artifactName": "Doc2MD-Studio-${version}-Store.${ext}"
     }
   }
 }

@@ -170,6 +170,15 @@ This runs two steps:
 2. `electron-builder --win` builds the NSIS installer
    `dist\Doc2MD-Studio-Setup-<version>.exe`, with the converter copied to `resources\backend`.
 
+### Building the Microsoft Store package
+
+```powershell
+npm run dist:store
+```
+
+This builds `dist\Doc2MD-Studio-<version>-Store.appx` for upload to Partner Center (the Store signs it).
+See [STORE.md](STORE.md) for the full publishing guide and ready-to-paste listing text.
+
 The installer runs per user (no admin rights needed), lets the user choose the install folder, and
 creates desktop and Start Menu shortcuts. The target PC doesn't need Python or Node.js.
 
