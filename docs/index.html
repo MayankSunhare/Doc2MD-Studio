@@ -86,6 +86,17 @@
     .btn-secondary { color: var(--text); background: var(--surface); border-color: var(--border); }
     .btn svg { width: 20px; height: 20px; fill: currentColor; }
     .meta { margin-top: 14px; font-size: 13.5px; color: var(--text-3); }
+    .warn-link { margin-top: 6px; font-size: 13.5px; }
+    .install-help { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 800px) { .install-help { grid-template-columns: 1fr; } }
+    .install-help .card { padding: 22px 24px; }
+    .install-help h3 { font-size: 17px; margin-bottom: 4px; }
+    .install-help .quote { margin: 8px 0 12px; padding: 10px 14px; border-radius: 10px; background: rgba(217,119,6,.08);
+                           border-left: 3px solid #d97706; font-size: 14px; color: var(--text-2); }
+    .install-help ol { margin: 0; padding-left: 20px; }
+    .install-help li { margin: 4px 0; }
+    .why { max-width: 780px; margin: 20px auto 0; font-size: 14.5px; color: var(--text-2); text-align: center; }
+    .why code { font-family: Consolas, ui-monospace, monospace; font-size: 12px; word-break: break-all; }
     .hero-shot { margin: 48px auto 0; max-width: 1040px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
                  box-shadow: 0 30px 70px rgba(16,24,40,.18); }
 
@@ -168,6 +179,7 @@
         <a class="btn btn-secondary" href="convert/">Convert online, no install</a>
       </div>
       <div class="meta" id="downloadMeta">Free · 64-bit installer · No Python or admin rights required</div>
+      <div class="warn-link"><a href="#install">Seeing a security warning? Here's how to install →</a></div>
       <div class="hero-shot">
         <img src="screenshots/convert.png" alt="Doc2MD Studio converting a folder of documents to Markdown" width="1280" height="1080" />
       </div>
@@ -232,6 +244,40 @@
     </div>
   </section>
 
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head"><h2>Installing: about the security warnings</h2>
+        <p>Doc2MD Studio is a new, free app without a paid code-signing certificate, so your browser and Windows show
+          a caution message. This is expected. Here's how to continue.</p></div>
+      <div class="install-help">
+        <div class="card">
+          <h3>1 · In your browser (Edge or Chrome)</h3>
+          <div class="quote">"Doc2MD-Studio-Setup-1.0.0.exe isn't commonly downloaded. Make sure you trust it before you open it."</div>
+          <ol>
+            <li>In the Downloads panel, hover over the file and click <b>⋯</b> (More actions).</li>
+            <li>Click <b>Keep</b>.</li>
+            <li>Click <b>Show more</b>, then <b>Keep anyway</b>.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>2 · When you run the installer</h3>
+          <div class="quote">"Windows protected your PC. Microsoft Defender SmartScreen prevented an unrecognised app from starting."</div>
+          <ol>
+            <li>Click <b>More info</b>.</li>
+            <li>You'll see <b>App: Doc2MD-Studio-Setup-1.0.0.exe</b> and <b>Publisher: Unknown publisher</b> (normal for unsigned apps).</li>
+            <li>Click <b>Run anyway</b>, then follow the installer.</li>
+          </ol>
+        </div>
+      </div>
+      <p class="why">Only download from this site or the
+        <a href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest">GitHub Releases page</a>.
+        The full source code is public, and you can check your download's SHA-256 checksum in PowerShell with
+        <code>Get-FileHash Doc2MD-Studio-Setup-1.0.0.exe</code>. Version 1.0.0:<br />
+        <code>254AFA5C8A9B477FF88D7F0B6A42DC1F5C02EDAC3F801CD7FC61172311C581D4</code><br />
+        Prefer no install at all? Use the <a href="convert/">online converter</a>.</p>
+    </div>
+  </section>
+
   <section id="screenshots">
     <div class="wrap">
       <div class="section-head"><h2>Take a look</h2></div>
@@ -253,8 +299,9 @@
         <details><summary>Do I need to install Python or anything else?</summary>
           <p>No. The installer includes everything, including the MarkItDown conversion engine. Just download, install and run.</p></details>
         <details><summary>Windows says "Windows protected your PC". Is it safe?</summary>
-          <p>This message appears for new apps that are not code-signed with a paid certificate. Click <b>More info → Run anyway</b>.
-            You can review the complete source code on GitHub.</p></details>
+          <p>Yes. This message appears for new apps that are not code-signed with a paid certificate. Click <b>More info → Run anyway</b>.
+            If your browser says the file "isn't commonly downloaded", choose <b>⋯ → Keep → Show more → Keep anyway</b>.
+            See <a href="#install">installation help</a> for the checksum, and review the complete source code on GitHub.</p></details>
         <details><summary>Are my documents uploaded anywhere?</summary>
           <p>No. Documents are converted on your own computer. The only exception is audio transcription, which uses an online speech service.</p></details>
         <details><summary>Why is the Markdown empty for some PDFs?</summary>

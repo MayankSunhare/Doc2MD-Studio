@@ -31,8 +31,23 @@ Prefer not to install anything? Use the [online converter](https://mayanksunhare
 Everything is included in the installer: you do **not** need to install Python, Node.js or anything else.
 Requires Windows 10 or 11 (64-bit).
 
-> **Windows SmartScreen:** the installer is not code-signed, so Windows may show
-> "Windows protected your PC". Click **More info → Run anyway**.
+### Security warnings during install
+
+Doc2MD Studio is a new, free app without a paid code-signing certificate, so you may see two caution messages. This is expected:
+
+1. **In your browser (Edge or Chrome):** *"Doc2MD-Studio-Setup-1.0.0.exe isn't commonly downloaded"*.
+   In the Downloads panel click **⋯ → Keep → Show more → Keep anyway**.
+2. **When you run the installer:** *"Windows protected your PC"*.
+   Click **More info → Run anyway** (it shows *Publisher: Unknown publisher*, which is normal for unsigned apps).
+
+Only download from the [Releases page](https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest) or the
+[official website](https://mayanksunhare.github.io/Doc2MD-Studio/). To verify your download, run this in PowerShell:
+
+```powershell
+Get-FileHash .\Doc2MD-Studio-Setup-1.0.0.exe
+```
+
+For version 1.0.0 the SHA-256 should be `254AFA5C8A9B477FF88D7F0B6A42DC1F5C02EDAC3F801CD7FC61172311C581D4`.
 
 ### How to use
 
@@ -177,7 +192,7 @@ Clearing history never deletes converted files.
 | pip installs MarkItDown 0.0.x | Your Python is too new for `onnxruntime`. Use Python 3.13. |
 | A PDF converts to an empty file | It is a scanned (image-only) PDF. MarkItDown has no OCR without an LLM or Azure Document Intelligence. |
 | "Permission denied" | Close the file in Word or Excel, or choose an output folder you can write to. |
-| Windows SmartScreen warns about the installer | The installer is unsigned. Click *More info → Run anyway*, or sign it with a code-signing certificate. |
+| Browser or SmartScreen warns about the installer | The installer is unsigned. See [Security warnings during install](#security-warnings-during-install). |
 
 ## Credits & license
 
