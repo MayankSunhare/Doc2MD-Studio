@@ -35,7 +35,7 @@ Requires Windows 10 or 11 (64-bit).
 
 Doc2MD Studio is a new, free app without a paid code-signing certificate, so you may see two caution messages. This is expected:
 
-1. **In your browser (Edge or Chrome):** *"Doc2MD-Studio-Setup-1.0.0.exe isn't commonly downloaded"*.
+1. **In your browser (Edge or Chrome):** *"Doc2MD-Studio-Setup-1.0.1.exe isn't commonly downloaded"*.
    In the Downloads panel click **⋯ → Keep → Show more → Keep anyway**.
 2. **When you run the installer:** *"Windows protected your PC"*.
    Click **More info → Run anyway** (it shows *Publisher: Unknown publisher*, which is normal for unsigned apps).
@@ -44,10 +44,10 @@ Only download from the [Releases page](https://github.com/MayankSunhare/Doc2MD-S
 [official website](https://mayanksunhare.github.io/Doc2MD-Studio/). To verify your download, run this in PowerShell:
 
 ```powershell
-Get-FileHash .\Doc2MD-Studio-Setup-1.0.0.exe
+Get-FileHash .\Doc2MD-Studio-Setup-1.0.1.exe
 ```
 
-For version 1.0.0 the SHA-256 should be `254AFA5C8A9B477FF88D7F0B6A42DC1F5C02EDAC3F801CD7FC61172311C581D4`.
+For version 1.0.1 the SHA-256 should be `FE76461D3AC9C1B4543F4E552655AC6B0883E25B01C56E4D93CEF63E0F8190F2`.
 
 ### How to use
 
