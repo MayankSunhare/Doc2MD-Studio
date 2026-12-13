@@ -70,9 +70,9 @@ FORMAT_TABLE = [
     (".xml", "XML", [], None),
     (".html", "HTML", ["bs4"], None),
     (".htm", "HTML", ["bs4"], None),
-    (".jpg", "Image", [], "Metadata only (EXIF). Text recognition needs an LLM client."),
-    (".jpeg", "Image", [], "Metadata only (EXIF). Text recognition needs an LLM client."),
-    (".png", "Image", [], "Metadata only (EXIF). Text recognition needs an LLM client."),
+    (".jpg", "Image", [], "Text is recognised offline with Windows OCR."),
+    (".jpeg", "Image", [], "Text is recognised offline with Windows OCR."),
+    (".png", "Image", [], "Text is recognised offline with Windows OCR."),
     (".wav", "Audio", ["speech_recognition"], "Transcription uses an online speech service."),
     (".mp3", "Audio", ["speech_recognition", "pydub"], "Transcription needs ffmpeg and an online speech service."),
     (".m4a", "Audio", ["speech_recognition", "pydub"], "Transcription needs ffmpeg and an online speech service."),
@@ -164,6 +164,10 @@ def classify_error(exc):
         return "UNSUPPORTED", "This file type is not supported by MarkItDown."
     if "MissingDependency" in name:
         return "MISSING_DEPENDENCY", "A component needed for this file type is missing: %s" % text
+    if "AudioConverter" in text and ("WinError 2" in text or "FileNotFoundError" in text):
+        return "MISSING_DEPENDENCY", ("MP3 and M4A files need ffmpeg, which is not installed. "
+                                      "Install ffmpeg and add it to PATH (for example: winget install ffmpeg), "
+                                      "then restart the app. WAV files work without it.")
     if "FileConversion" in name:
         return "CORRUPTED", "The file could not be read. It may be corrupted, password-protected, or not a valid document. (%s)" % text.splitlines()[0][:300]
     lowered = text.lower()
@@ -212,6 +216,84 @@ def validate_signature(path):
             raise InvalidDocument("This is not a valid PNG image.")
 
 
+_IMAGE_EXTS = {".jpg", ".jpeg", ".png"}
+
+
+def ocr_available():
+    """True when the Windows OCR engine can be used (Windows 10+ with an OCR language)."""
+    try:
+        from winrt.windows.media.ocr import OcrEngine
+        return OcrEngine.try_create_from_user_profile_languages() is not None
+    except Exception:
+        return False
+
+
+def ocr_image(path):
+    """Recognise the text in an image with Windows OCR (offline). Returns Markdown
+    text with one line per recognised line and blank lines between text blocks,
+    or "" when nothing is found or OCR is unavailable."""
+    try:
+        import asyncio
+        from winrt.windows.media.ocr import OcrEngine
+        from winrt.windows.graphics.imaging import BitmapDecoder, BitmapTransform, \
+            BitmapInterpolationMode, ExifOrientationMode, ColorManagementMode, BitmapPixelFormat, BitmapAlphaMode
+        from winrt.windows.storage import StorageFile, FileAccessMode
+    except Exception as exc:
+        sys.stderr.write("Windows OCR is not available: %s\n" % exc)
+        return ""
+
+    async def run():
+        engine = OcrEngine.try_create_from_user_profile_languages()
+        if engine is None:
+            return []
+        file = await StorageFile.get_file_from_path_async(os.path.abspath(path))
+        stream = await file.open_async(FileAccessMode.READ)
+        decoder = await BitmapDecoder.create_async(stream)
+        # Scale very large images down to the engine's limit (it rejects them otherwise).
+        transform = BitmapTransform()
+        limit = OcrEngine.max_image_dimension
+        w, h = decoder.oriented_pixel_width, decoder.oriented_pixel_height
+        if max(w, h) > limit:
+            scale = limit / float(max(w, h))
+            transform.scaled_width, transform.scaled_height = int(w * scale), int(h * scale)
+            transform.interpolation_mode = BitmapInterpolationMode.FANT
+        bitmap = await decoder.get_software_bitmap_transformed_async(
+            BitmapPixelFormat.BGRA8, BitmapAlphaMode.PREMULTIPLIED, transform,
+            ExifOrientationMode.RESPECT_EXIF_ORIENTATION, ColorManagementMode.DO_NOT_COLOR_MANAGE)
+        result = await engine.recognize_async(bitmap)
+        lines = []
+        for line in result.lines:
+            words = list(line.words)
+            if not words:
+                continue
+            rects = [wd.bounding_rect for wd in words]
+            top = min(r.y for r in rects)
+            bottom = max(r.y + r.height for r in rects)
+            lines.append((top, bottom, line.text.strip()))
+        return lines
+
+    try:
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)
+            lines = asyncio.run(run())
+    except Exception as exc:
+        sys.stderr.write("OCR failed: %s\n" % exc)
+        return ""
+
+    # Start a new paragraph where the vertical gap is larger than a line height.
+    out = []
+    prev_bottom = None
+    for top, bottom, txt in lines:
+        if not txt:
+            continue
+        if prev_bottom is not None and top - prev_bottom > (bottom - top) * 0.9:
+            out.append("")
+        out.append(txt)
+        prev_bottom = bottom
+    return "\n".join(out).strip()
+
+
 def convert_file(input_path, output_path, overwrite=False):
     started = time.time()
     if not input_path or not os.path.isfile(input_path):
@@ -226,6 +308,15 @@ def convert_file(input_path, output_path, overwrite=False):
     text = result.text_content if result is not None else ""
     if text is None:
         text = ""
+
+    if os.path.splitext(input_path)[1].lower() in _IMAGE_EXTS:
+        # MarkItDown only reads image metadata (and needs an AI model for text),
+        # so recognise the text ourselves with the OCR engine built into Windows.
+        recognized = ocr_image(input_path)
+        if recognized:
+            text = (text.rstrip() + "\n\n" if text.strip() else "") + recognized + "\n"
+        elif not text.strip():
+            text = "*No text was found in this image.*\n"
 
     out_dir = os.path.dirname(os.path.abspath(output_path))
     os.makedirs(out_dir, exist_ok=True)

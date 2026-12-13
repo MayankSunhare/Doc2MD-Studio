@@ -32,7 +32,7 @@ if (!fs.existsSync(venvPy)) {
 const distPath = path.join(root, 'build', 'backend');
 fs.rmSync(path.join(distPath, 'converter'), { recursive: true, force: true });
 
-const collectAll = ['markitdown', 'magika', 'speech_recognition'];
+const collectAll = ['markitdown', 'magika', 'speech_recognition', 'winrt'];
 const collectData = ['pdfminer', 'pptx', 'mammoth', 'onnxruntime'];
 const hiddenImports = ['olefile', 'xlrd', 'openpyxl', 'pydub', 'pdfplumber'];
 const excludes = ['tkinter', 'matplotlib', 'IPython', 'pytest', 'docx'];

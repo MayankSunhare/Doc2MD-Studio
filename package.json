@@ -1,7 +1,7 @@
 {
   "name": "doc2md-studio",
   "productName": "Doc2MD Studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Doc2MD Studio - convert PDF, Word, PowerPoint, Excel, HTML and data files (single files or whole folders) to Markdown. Powered by Microsoft MarkItDown.",
   "main": "electron/main.js",
   "author": {

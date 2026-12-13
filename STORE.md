@@ -50,7 +50,7 @@ What is already in this repository:
    npm run dist:store
    ```
 
-   The output is `dist\Doc2MD-Studio-1.0.0-Store.appx` (about 280 MB). It is unsigned on purpose: the Store signs it.
+   The output is `dist\Doc2MD-Studio-1.0.1-Store.appx` (about 280 MB). It is unsigned on purpose: the Store signs it.
    If only the Electron app changed (not the Python converter), `npm run dist:store:only` is faster.
 
 ## 4. Create the submission
@@ -74,7 +74,7 @@ In the product, choose **Start your submission** and fill in each section:
   The app should receive a rating such as **IARC 3+ / Everyone**.
 
 **Packages**
-- Upload `dist\Doc2MD-Studio-1.0.0-Store.appx`.
+- Upload `dist\Doc2MD-Studio-1.0.1-Store.appx`.
 - Device family: **Windows 10/11 Desktop**.
 
 **Store listings → English (United States)**

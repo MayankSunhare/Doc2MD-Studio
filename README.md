@@ -94,7 +94,7 @@ The app asks the backend what is actually available (Settings → Format support
 | `.html` `.htm` `.csv` `.json` `.xml` `.txt` | |
 | `.epub` `.ipynb` `.msg` | |
 | `.zip` | Converts each supported file inside the archive. |
-| `.jpg` `.jpeg` `.png` | Metadata only (needs `exiftool` on PATH). MarkItDown does not OCR images unless you set up an LLM client. |
+| `.jpg` `.jpeg` `.png` | Text is recognised offline with the OCR engine built into Windows (Windows 10 or later). Works best on clear printed text; handwriting and stylised fonts may come out with mistakes. |
 | `.wav` `.mp3` `.m4a` | Speech transcription uses an online Google speech service. `.mp3` and `.m4a` also need `ffmpeg`. |
 
 ## For developers
