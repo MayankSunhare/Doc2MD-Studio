@@ -85,6 +85,11 @@
     .btn-primary { color: #fff; background: linear-gradient(135deg, #2563eb, #7c3aed); box-shadow: 0 8px 22px rgba(37,99,235,.35); }
     .btn-secondary { color: var(--text); background: var(--surface); border-color: var(--border); }
     .btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .store-badge { display: inline-flex; align-items: center; line-height: 0; border-radius: 8px; }
+    .store-badge img { height: 54px; width: auto; display: block; }
+    .store-badge:hover { filter: brightness(1.1); text-decoration: none; }
+    .store-row { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 18px; color: var(--text-2); font-size: 14px; }
+    .store-row span { max-width: 360px; text-align: left; }
     .meta { margin-top: 14px; font-size: 13.5px; color: var(--text-3); }
     .warn-link { margin-top: 6px; font-size: 13.5px; }
     .install-help { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -178,6 +183,8 @@
         </a>
         <a class="btn btn-secondary" href="convert/">Convert online, no install</a>
       </div>
+      <div class="store-row"><a class="store-badge" href="https://apps.microsoft.com/detail/9P4XQ43CBTN5?mode=direct" target="_blank" rel="noopener" title="Get Doc2MD Studio from the Microsoft Store"><picture><source srcset="https://get.microsoft.com/images/en-us%20light.svg" media="(prefers-color-scheme: dark)" /><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Download from the Microsoft Store" width="200" /></picture></a>
+        <span>Recommended: installs from the Microsoft Store with no security warnings and updates automatically.</span></div>
       <div class="meta" id="downloadMeta">Free · 64-bit installer · No Python or admin rights required</div>
       <div class="warn-link"><a href="#install">Seeing a security warning? Here's how to install →</a></div>
       <div class="hero-shot">
@@ -248,7 +255,9 @@
     <div class="wrap">
       <div class="section-head"><h2>Installing: about the security warnings</h2>
         <p>Doc2MD Studio is a new, free app without a paid code-signing certificate, so your browser and Windows show
-          a caution message. This is expected. Here's how to continue.</p></div>
+          a caution message. This is expected. Here's how to continue.</p>
+        <p><b>Want to skip the warnings?</b> Install from the <a href="https://apps.microsoft.com/detail/9P4XQ43CBTN5?mode=direct" target="_blank" rel="noopener">Microsoft Store</a>
+          instead: the Store version is signed by Microsoft, installs in one click and updates automatically.</p></div>
       <div class="install-help">
         <div class="card">
           <h3>1 · In your browser (Edge or Chrome)</h3>
@@ -321,7 +330,10 @@
       <div class="final">
         <h2>Ready to convert your documents?</h2>
         <p>Free download for Windows 10 and 11.</p>
-        <a class="btn" id="downloadBtn2" href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest">Download Doc2MD Studio</a>
+        <div class="cta">
+          <a class="store-badge" href="https://apps.microsoft.com/detail/9P4XQ43CBTN5?mode=direct" target="_blank" rel="noopener" title="Get Doc2MD Studio from the Microsoft Store"><picture><source srcset="https://get.microsoft.com/images/en-us%20light.svg" media="(prefers-color-scheme: dark)" /><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Download from the Microsoft Store" width="200" /></picture></a>
+          <a class="btn" id="downloadBtn2" href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest">Download installer</a>
+        </div>
       </div>
     </div>
   </section>

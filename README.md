@@ -11,7 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest"><b>⬇ Download for Windows</b></a> &nbsp;·&nbsp; <a href="https://mayanksunhare.github.io/Doc2MD-Studio/convert/"><b>🌐 Convert online (no install)</b></a>
+  <a href="https://apps.microsoft.com/detail/9P4XQ43CBTN5?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Download from the Microsoft Store" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest"><b>⬇ Download installer</b></a> &nbsp;·&nbsp; <a href="https://mayanksunhare.github.io/Doc2MD-Studio/convert/"><b>🌐 Convert online (no install)</b></a>
 </p>
 
 <p align="center">
@@ -21,6 +25,11 @@
 ---
 
 ## Install (for users)
+
+**Recommended: [get it from the Microsoft Store](https://apps.microsoft.com/detail/9P4XQ43CBTN5?mode=direct).** It installs in one click with no security
+warnings, and updates automatically.
+
+**Or use the installer:**
 
 1. Open the [**Releases**](https://github.com/MayankSunhare/Doc2MD-Studio/releases/latest) page and download `Doc2MD-Studio-Setup-<version>.exe`.
 2. Run the installer and follow the steps (no admin rights needed).
@@ -33,7 +42,8 @@ Requires Windows 10 or 11 (64-bit).
 
 ### Security warnings during install
 
-Doc2MD Studio is a new, free app without a paid code-signing certificate, so you may see two caution messages. This is expected:
+These apply only to the installer from GitHub; the Microsoft Store version has none. Doc2MD Studio is a new, free
+app without a paid code-signing certificate, so you may see two caution messages. This is expected:
 
 1. **In your browser (Edge or Chrome):** *"Doc2MD-Studio-Setup-1.0.1.exe isn't commonly downloaded"*.
    In the Downloads panel click **⋯ → Keep → Show more → Keep anyway**.
